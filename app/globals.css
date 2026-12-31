@@ -190,3 +190,15 @@ tr[data-watch] {
 html.wt-deeplink [data-pending] {
   visibility: hidden;
 }
+
+/* A confirmation that clears itself (contact form). */
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="fade-out"] {
+    animation: none !important;
+  }
+}

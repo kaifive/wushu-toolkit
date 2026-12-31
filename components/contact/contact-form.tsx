@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Notice } from "@/components/ui/notice";
 
 /** EmailJS, as in v1: the template and public key are public by design; the service id comes from Vercel. */
@@ -12,6 +12,12 @@ const field = "min-h-tap w-full rounded-card border border-line bg-surface px-3"
 
 export function ContactForm() {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  // The confirmation clears itself after a few seconds.
+  useEffect(() => {
+    if (state !== "sent") return;
+    const t = window.setTimeout(() => setState("idle"), 6000);
+    return () => window.clearTimeout(t);
+  }, [state]);
   if (!SERVICE_ID) return null;
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -36,7 +42,7 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} className="space-y-3">
-      {state === "sent" && <Notice title="Message Sent">Thanks! You&apos;ll get a reply by email.</Notice>}
+      {state === "sent" && <Notice title="Message Sent" className="animate-[fade-out_0.4s_ease-in_5.6s_forwards]">Thanks! You&apos;ll get a reply by email.</Notice>}
       {state === "error" && (
         <Notice tone="error" title="Couldn't Send">
           Messages can&apos;t be sent right now. Please try again later.
