@@ -143,3 +143,10 @@ test("old v1 deduction links keep their code", async () => {
   assert.equal(resolveLegacy("#/toolkit/deduction-code-lookup?code=70B", "/"), "/tools/deductions?code=70B");
   assert.equal(resolveLegacy("#/toolkit/deduction-code-lookup", "/"), "/tools/deductions");
 });
+
+test("event names lose the repeated competition prefix", async () => {
+  const { tidyEvent } = await import("@/lib/events/registry");
+  assert.equal(tidyEvent("Taolu Team Trials - Men´s Changquan"), "Men's Changquan");
+  assert.equal(tidyEvent("Taolu Junior Female 1st Set Changquan"), "Junior Female 1st Set Changquan");
+  assert.equal(tidyEvent("Male Optional Changquan"), "Male Optional Changquan");
+});

@@ -10,6 +10,7 @@ import { Children, cloneElement, Fragment, isValidElement, useState, type ReactE
  * one, else by its text. Numbers sort high to low first, text A to Z.
  */
 type Props = { children: ReactNode; className?: string };
+const REPEAT = 20;
 type El = ReactElement<{ children?: ReactNode; className?: string; "data-sort"?: string | number; [k: string]: unknown }>;
 
 /** Flatten arrays and fragments into a list of elements. */
@@ -83,6 +84,27 @@ export function SortableTable({ children, className }: Props) {
     setSort((s) => (!s || s.col !== col ? { col, dir: first } : s.dir === first ? { col, dir: (-first) as 1 | -1 } : null));
   };
 
+  // Long tables repeat the column names every REPEAT rows, so a column is never a mystery
+  // halfway down (a scroll box inside the page would feel like the page sticking).
+  const labels = thead ? flat(flat(thead.props.children)[0]?.props.children).map((th) => ({ text: textOf(th.props.children), cls: String(th.props.className ?? "") })) : [];
+  const withRepeatedHeader = (list: El[]) =>
+    list.length <= REPEAT + 5
+      ? list
+      : list.flatMap((row, i) =>
+          i > 0 && i % REPEAT === 0
+            ? [
+                <tr key={`hdr-${i}`} aria-hidden className="border-b border-line">
+                  {labels.map((l, k) => (
+                    <td key={k} className={`${l.cls} !bg-surface-2 py-1.5 text-xs font-bold text-ink-muted`}>
+                      {l.text}
+                    </td>
+                  ))}
+                </tr>,
+                row,
+              ]
+            : [row],
+        );
+
   const head = thead
     ? cloneElement(
         thead,
@@ -118,7 +140,7 @@ export function SortableTable({ children, className }: Props) {
     <table className={className}>
       {parts.filter((p) => p.type !== "thead" && p.type !== "tbody")}
       {head}
-      {tbody ? cloneElement(tbody, {}, sorted) : null}
+      {tbody ? cloneElement(tbody, {}, withRepeatedHeader(sorted)) : null}
     </table>
   );
 }

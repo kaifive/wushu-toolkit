@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AthleteLink } from "./athlete-link";
 import { fmtScore } from "@/lib/rules/score";
-import { Badge, TeamBadge } from "@/components/ui/badge";
+import { TeamBadge } from "@/components/ui/badge";
 import { RowFilter } from "@/components/ui/row-filter";
 import { ScrollTable, stickyCol, td, th } from "@/components/ui/table";
 import {
@@ -83,10 +83,9 @@ export function OverallTable({
                         {r.discipline}
                         {r.club ? ` · ${r.club}` : ""}
                       </p>
-                      {(r.team || (model.needsFullNandu && r.fullNandu)) && (
-                        <div className="mt-1 flex flex-wrap gap-1">
-                          {r.team && <TeamBadge team={r.team} />}
-                          {model.needsFullNandu && r.fullNandu && <Badge tone="jade">Full Nandu</Badge>}
+                      {r.team && (
+                        <div className="mt-1">
+                          <TeamBadge team={r.team} />
                         </div>
                       )}
                     </div>

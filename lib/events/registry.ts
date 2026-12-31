@@ -41,11 +41,33 @@ export function tidyNames(d: EventData): EventData {
   };
 }
 
+/** "Taolu Team Trials - Men´s Changquan" -> "Men's Changquan": drop the competition prefix every row repeats. */
+export const tidyEvent = (raw: string) =>
+  raw
+    .replace(/´/g, "'")
+    .replace(/^taolu team trials\s*[-–]\s*/i, "")
+    .replace(/^taolu\s+/i, "")
+    .trim() || raw;
+
+export function tidyEvents(d: EventData): EventData {
+  return {
+    ...d,
+    scores: d.scores.map((s) => ({ ...s, raw: tidyEvent(s.raw) })),
+    registrations: d.registrations.map((r) => ({ ...r, entries: r.entries.map((e) => ({ ...e, raw: tidyEvent(e.raw) })) })),
+    schedules: d.schedules.map((sc) => ({
+      ...sc,
+      blocks: sc.blocks.map((b) =>
+        b.type === "session" ? { ...b, title: b.title && tidyEvent(b.title), entries: b.entries.map((x) => ({ ...x, event: tidyEvent(x.event) })) } : b,
+      ),
+    })),
+  };
+}
+
 const normalized = (e: EventConfig): EventConfig => ({
   ...e,
   data: () => {
     const inner = e.data();
-    return source(inner.label, async (ctx) => tidyNames(fixGenders(dropZeroScores(await inner.load(ctx)), e.genderFixes)));
+    return source(inner.label, async (ctx) => tidyEvents(tidyNames(fixGenders(dropZeroScores(await inner.load(ctx)), e.genderFixes))));
   },
 });
 

@@ -5,7 +5,7 @@ import { WatchlistHighlighter } from "@/components/watchlist/highlighter";
 /** Landing page: full width, top navigation, no sidebar. */
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex min-h-screen-tabbar flex-col">
       <MarketingNav />
       <main id="main" className="flex-1">
         {children}

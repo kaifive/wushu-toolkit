@@ -31,7 +31,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Sidebar groups={navGroups()} />
-      <div className="flex min-h-dvh flex-col md:pl-64">
+      <div className="flex min-h-screen-tabbar flex-col md:pl-64">
         <SiteHeader />
         <main id="main" className="flex-1">
           {children}

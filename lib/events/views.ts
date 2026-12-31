@@ -50,8 +50,6 @@ export interface OverallRow {
   team?: TeamId;
   tied?: boolean;
   counted: EventCode[];
-  /** A counted routine scored the full 2.0 difficulty (A-team requirement in some trials). */
-  fullNandu: boolean;
 }
 
 export interface ScopeModel {
@@ -62,8 +60,6 @@ export interface ScopeModel {
   teams: (Omit<Team, "members"> & { members: { athleteName: string; club?: string; score: number; average: number; discipline: string }[] })[];
   scored: number;
   total: number;
-  /** The A team requires full difficulty, so the table marks who has it. */
-  needsFullNandu: boolean;
 }
 
 function eventColumns(scores: ScoreEntry[]): EventCode[] {
@@ -93,7 +89,6 @@ const toRow = (c: Candidate & { rank: number; team?: TeamId }, entries: ScoreEnt
     discipline: c.key,
     team: c.team,
     tied: c.tiedWithAbove,
-    fullNandu: c.cleanNandu,
     counted: c.counted.map((e) => e.code).filter((x): x is EventCode => !!x),
   };
 };
@@ -145,7 +140,6 @@ export function selectionModel(data: EventData, ruleset: Ruleset): ScopeModel[] 
             .map((m) => ({ athleteName: m.athleteName, club: m.club, score: m.score, average: round3(m.average), discipline: selectionKeyLabel(ruleset, m.key) })),
         })),
         scored: pool.filter((s) => s.finalScore != null).length,
-        needsFullNandu: ruleset.selection.teams.some((t) => t.requireCleanNandu),
         total: pool.length,
       });
     }

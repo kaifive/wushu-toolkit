@@ -192,23 +192,9 @@ export function ExportButtons({ target, className = "", text, below }: { target:
       document.removeEventListener("keydown", close);
     };
   }, [menu]);
-  // Inside a closed <details>, wait until it opens: keeps long pages light.
-  const probe = useRef<HTMLSpanElement>(null);
-  const [shown, setShown] = useState(false);
-  useEffect(() => {
-    const details = probe.current?.closest("details");
-    if (!details) {
-      // No collapsible parent: show right after mount.
-      setShown(true);
-      return;
-    }
-    const sync = () => details.open && setShown(true);
-    sync();
-    details.addEventListener("toggle", sync);
-    return () => details.removeEventListener("toggle", sync);
-  }, []);
+  // Open the menu on whichever side has room (pinned bars at the top, tab bar at the bottom).
+  const [down, setDown] = useState(!!below);
   if (!ctx) return null;
-  if (!shown) return <span ref={probe} hidden />;
 
   const run = async (type: "png" | "pdf" | "csv") => {
     setBusy(type);
@@ -240,6 +226,12 @@ export function ExportButtons({ target, className = "", text, below }: { target:
           disabled={busy !== null}
           onClick={() => {
             haptic();
+            const r = box.current?.getBoundingClientRect();
+            if (r) {
+              const roomAbove = r.top - 120; // top bar + pinned section tabs
+              const roomBelow = window.innerHeight - r.bottom - 80; // phone tab bar
+              setDown(below ? roomBelow > 170 || roomAbove < 170 : roomAbove < 170 && roomBelow > roomAbove);
+            }
             setMenu((m) => !m);
           }}
           aria-expanded={menu}
@@ -252,7 +244,7 @@ export function ExportButtons({ target, className = "", text, below }: { target:
           {text && <span>{text}</span>}
         </button>
         {menu && (
-          <div role="menu" className={`absolute z-30 w-48 ${below ? "right-0 top-full mt-1" : "bottom-full left-0 mb-1"} overflow-hidden rounded-card border border-line bg-surface shadow-lg`}>
+          <div role="menu" className={`absolute z-30 w-48 ${down ? "top-full mt-1" : "bottom-full mb-1"} ${below ? "right-0" : "left-0"} overflow-hidden rounded-card border border-line bg-surface shadow-lg`}>
             {(["png", "pdf", "csv"] as const).map((t) => (
               <button
                 key={t}
