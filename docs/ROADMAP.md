@@ -81,7 +81,7 @@ Resume from the first unchecked item. One commit per item.
 - [x] Manual grant script + admin page
 - [x] Firestore security rules
 - [x] End-to-end check of sign-up, sign-in, session and watch-list sync on production (2026-10-22)
-- [ ] Granting a pass end to end (needs Khai's uid in ADMIN_UIDS)
+- [x] Granting a pass end to end (Google sign-in on, admin box confirmed by Khai)
 
 ## Phase 8 — Ship
 - [x] Snapshot GitHub Action (also runnable by hand from the Actions tab with a slug)
