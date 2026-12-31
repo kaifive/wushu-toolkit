@@ -12,7 +12,6 @@ const field = "min-h-tap w-full rounded-card border border-line bg-surface px-3"
 
 export function ContactForm() {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [reason, setReason] = useState("");
   if (!SERVICE_ID) return null;
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -29,8 +28,8 @@ export function ContactForm() {
       form.reset();
       setState("sent");
     } else {
-      // EmailJS says why in plain text (e.g. a domain not on the allowed list).
-      setReason(res ? (await res.text().catch(() => "")).slice(0, 200) : "");
+      // EmailJS explains in plain text (expired Gmail link, domain not allowed…): log it for us, not the visitor.
+      if (res) console.error("EmailJS", res.status, await res.text().catch(() => ""));
       setState("error");
     }
   };
@@ -40,7 +39,7 @@ export function ContactForm() {
       {state === "sent" && <Notice title="Message Sent">Thanks! You&apos;ll get a reply by email.</Notice>}
       {state === "error" && (
         <Notice tone="error" title="Couldn't Send">
-          {reason || "Check your connection and try again."}
+          Messages can&apos;t be sent right now. Please try again later.
         </Notice>
       )}
       <label className="block text-sm font-semibold">
