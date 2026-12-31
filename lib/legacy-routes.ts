@@ -44,7 +44,7 @@ export const LEGACY_ROUTES: Record<string, string> = {
   "/2024-juniors/total-scores": "/events/2024-juniors/standings",
   "/2024-juniors/male-standings": "/events/2024-juniors/standings?gender=male",
   "/2024-juniors/female-standings": "/events/2024-juniors/standings?gender=female",
-  "/2024-juniors/holistic-dashboard": "/events/2024-juniors/standings",
+  "/2024-juniors/holistic-dashboard": "/events/2024-juniors/stats",
   "/2024-juniors/athlete-dashboard": "/events/2024-juniors/athletes",
   "/2024-juniors/event-dashboard": "/events/2024-juniors/stats",
   "/2024-juniors/us-team-dashboard": "/events/2024-juniors/team",
@@ -57,9 +57,14 @@ export const LEGACY_ROUTES: Record<string, string> = {
 export function resolveLegacy(hash: string, pathname: string, routes: Record<string, string> = LEGACY_ROUTES): string {
   let route = hash.replace(/^#!?/, "");
   if (!route) route = pathname.replace(/^\/wushu-toolkit/, "") || "/";
-  route = route.split("?")[0]!.replace(/\/+$/, "") || "/";
+  const [path, query = ""] = route.split("?") as [string, string?];
+  route = path.replace(/\/+$/, "") || "/";
   if (!route.startsWith("/")) route = `/${route}`;
-  if (routes[route]) return routes[route]!;
+  if (routes[route]) {
+    // v1 deduction links carried the code (?code=70B): keep it so the lookup opens on it.
+    const code = new URLSearchParams(query).get("code");
+    return code && routes[route] === "/tools/deductions" ? `/tools/deductions?code=${encodeURIComponent(code)}` : routes[route]!;
+  }
   const event = route.match(/^\/(\d{4}-[a-z0-9-]+?)(\/|$)/);
   if (event && Object.values(routes).some((p) => p.startsWith(`/events/${event[1]}`))) return `/events/${event[1]}`;
   return "/";

@@ -6,6 +6,7 @@ import { allAroundModel, athleteProfiles, GENDERS, highlighter, resultsByEvent, 
 import type { Ruleset } from "@/lib/rules";
 import { ExportButtons } from "@/components/export/export-buttons";
 import { AllAroundTable, Champions } from "./all-around-view";
+import { ageGroupOf } from "@/lib/rules/all-around";
 import { OverallTable } from "./overall-table";
 import { ResultsByEvent } from "./results-by-event";
 import { ScheduleView } from "./schedule-view";
@@ -167,7 +168,24 @@ export function AllAroundBody({ ruleset, data, highlights, athletesHref }: ViewP
       param="view"
       tabs={[...GENDERS, { id: "champions", label: "Champions" }]}
       panels={[
-        ...GENDERS.map((g) => <AllAroundTable key={g.id} athletes={model.standings[g.id]} topN={model.topN} highlights={hl} athletesHref={athletesHref} />),
+        ...GENDERS.map((g) => {
+          // v1's age-group filter: rank within one division, or everyone.
+          const groups = ruleset.allAround?.ageGroups ?? [];
+          const list = model.standings[g.id];
+          const inGroup = (id: string) => list.filter((a) => ageGroupOf(a.age, ruleset.allAround!)?.id === id);
+          const tabs = [{ id: "all", label: "All Ages" }, ...groups.filter((gr) => inGroup(gr.id).length).map((gr) => ({ id: gr.id, label: gr.label }))];
+          return (
+            <Tabs
+              key={g.id}
+              label="Age Group"
+              param="age"
+              tabs={tabs}
+              panels={tabs.map((t) => (
+                <AllAroundTable key={t.id} athletes={t.id === "all" ? list : inGroup(t.id)} topN={model.topN} highlights={hl} athletesHref={athletesHref} />
+              ))}
+            />
+          );
+        }),
         <Champions key="champions" model={model} />,
       ]}
     />

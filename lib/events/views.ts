@@ -50,6 +50,8 @@ export interface OverallRow {
   team?: TeamId;
   tied?: boolean;
   counted: EventCode[];
+  /** A counted routine scored the full 2.0 difficulty (A-team requirement in some trials). */
+  fullNandu: boolean;
 }
 
 export interface ScopeModel {
@@ -60,6 +62,8 @@ export interface ScopeModel {
   teams: (Omit<Team, "members"> & { members: { athleteName: string; club?: string; score: number; average: number; discipline: string }[] })[];
   scored: number;
   total: number;
+  /** The A team requires full difficulty, so the table marks who has it. */
+  needsFullNandu: boolean;
 }
 
 function eventColumns(scores: ScoreEntry[]): EventCode[] {
@@ -89,6 +93,7 @@ const toRow = (c: Candidate & { rank: number; team?: TeamId }, entries: ScoreEnt
     discipline: c.key,
     team: c.team,
     tied: c.tiedWithAbove,
+    fullNandu: c.cleanNandu,
     counted: c.counted.map((e) => e.code).filter((x): x is EventCode => !!x),
   };
 };
@@ -140,6 +145,7 @@ export function selectionModel(data: EventData, ruleset: Ruleset): ScopeModel[] 
             .map((m) => ({ athleteName: m.athleteName, club: m.club, score: m.score, average: round3(m.average), discipline: selectionKeyLabel(ruleset, m.key) })),
         })),
         scored: pool.filter((s) => s.finalScore != null).length,
+        needsFullNandu: ruleset.selection.teams.some((t) => t.requireCleanNandu),
         total: pool.length,
       });
     }
@@ -366,4 +372,33 @@ export function athleteProfiles(data: EventData, ruleset: Ruleset): AthleteProfi
     });
   }
   return [...seen.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export interface Breakdown {
+  label: string;
+  athletes: number;
+  routines: number;
+  average: number | null;
+}
+
+/** v1's 2024 dashboards: averages by event type (barehand / short / long weapon) and by school. */
+export function breakdowns(data: EventData): { byType: Breakdown[]; bySchool: Breakdown[] } {
+  const scored = data.scores.filter((s) => s.finalScore != null);
+  const summarize = (label: string, list: ScoreEntry[]): Breakdown => ({
+    label,
+    athletes: new Set(list.map((s) => s.athleteId)).size,
+    routines: list.length,
+    average: list.length ? list.reduce((t, s) => t + s.finalScore!, 0) / list.length : null,
+  });
+  const typeOf = (s: ScoreEntry) => {
+    const e = s.code ? EVENTS[s.code] : undefined;
+    return !e ? undefined : e.kind === "barehand" ? "Barehand" : e.weaponClass === "long" ? "Long Weapon" : "Short Weapon";
+  };
+  const byType = ["Barehand", "Short Weapon", "Long Weapon"]
+    .map((t) => summarize(t, scored.filter((s) => typeOf(s) === t)))
+    .filter((b) => b.routines);
+  const clubs = new Map<string, ScoreEntry[]>();
+  for (const s of scored) if (s.club) clubs.set(s.club, [...(clubs.get(s.club) ?? []), s]);
+  const bySchool = [...clubs.entries()].map(([c, list]) => summarize(c, list)).sort((a, b) => b.athletes - a.athletes || a.label.localeCompare(b.label));
+  return { byType, bySchool: bySchool.length > 1 ? bySchool : [] };
 }

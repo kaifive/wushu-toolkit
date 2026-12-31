@@ -132,6 +132,13 @@ everything is free for now, so nothing changes until the next paid event.
 If v1's model is wanted, add an `access: "account"` mode (any signed-in
 account) and turn off self sign-up.
 
+### 16. 2025 Junior Trials scorecards
+
+v1 showed judge scorecards for some 2025 junior athletes, read from about 40
+published Google Docs. Those docs are now empty, so v2 has no scorecards for
+that event. **Default:** none. If the scorecards still exist somewhere (doc
+revision history, a saved copy), they can be added to the saved data.
+
 ---
 
 ## Answers (2026-10-21)

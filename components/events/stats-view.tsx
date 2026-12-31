@@ -3,7 +3,7 @@ import { ExportButtons } from "@/components/export/export-buttons";
 import { Card, StatTile } from "@/components/ui/card";
 import { ScrollTable, stickyCol, td, th } from "@/components/ui/table";
 import type { EventData } from "@/lib/domain/types";
-import { genderTag, scorecardStats } from "@/lib/events/views";
+import { breakdowns, genderTag, scorecardStats, type Breakdown } from "@/lib/events/views";
 import {
   deductionGroupFor,
   findDeduction,
@@ -13,6 +13,7 @@ import { fmtScore as f } from "@/lib/rules/score";
 /** Top deductions and average panel scores per event, from the scorecards. */
 export function StatsView({ data }: { data: EventData }) {
   const { deductions, byEvent } = scorecardStats(data);
+  const breakdown = breakdowns(data);
   if (!byEvent.length)
     return <p className="text-sm text-ink-muted">No scores yet.</p>;
   const top = deductions.slice(0, 10);
@@ -127,6 +128,36 @@ export function StatsView({ data }: { data: EventData }) {
           </tbody>
         </ScrollTable>
       </section>
+      {[
+        ["By Event Type", breakdown.byType, "Type"],
+        ["By School", breakdown.bySchool, "School"],
+      ].map(([title, rows, col]) =>
+        (rows as Breakdown[]).length ? (
+          <section key={title as string}>
+            <h2 className="mb-3 font-display text-lg font-bold">{title as string}</h2>
+            <ScrollTable caption={title as string}>
+              <thead className="border-b border-line">
+                <tr>
+                  <th className={`${th} ${stickyCol}`}>{col as string}</th>
+                  <th className={`${th} text-right`}>Athletes</th>
+                  <th className={`${th} text-right`}>Routines</th>
+                  <th className={`${th} text-right`}>Avg</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(rows as Breakdown[]).map((b) => (
+                  <tr key={b.label} className="border-b border-line last:border-0">
+                    <td className={`${td} ${stickyCol} font-semibold`}>{b.label}</td>
+                    <td className={`${td} text-right tabular-nums`}>{b.athletes}</td>
+                    <td className={`${td} text-right tabular-nums`}>{b.routines}</td>
+                    <td className={`${td} text-right font-semibold tabular-nums`}>{f(b.average)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </ScrollTable>
+          </section>
+        ) : null,
+      )}
       <ExportButtons target={{ kind: "stats" }} />
     </div>
   );

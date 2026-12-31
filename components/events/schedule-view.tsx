@@ -53,6 +53,7 @@ export function ScheduleView({
               </span>
               <span className="text-xs text-ink-muted">
                 {b.finished ? "Finished" : `${b.entries.length} athletes`}
+                {blockAverage(b.entries)}
               </span>
             </summary>
             <ol className="divide-y divide-line border-t border-line">
@@ -108,4 +109,10 @@ export function ScheduleView({
       )}
     </div>
   );
+}
+
+/** " · avg 8.912" over the scored entries of a block (v1 showed it on each session). */
+function blockAverage(entries: { score?: string }[]): string {
+  const xs = entries.map((e) => Number(e.score)).filter((x) => Number.isFinite(x) && x > 0);
+  return xs.length ? ` · avg ${(xs.reduce((t, x) => t + x, 0) / xs.length).toFixed(3)}` : "";
 }

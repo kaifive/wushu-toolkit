@@ -71,9 +71,19 @@ export function Champions({ model }: { model: AllAroundModel }) {
       <section className="rounded-card border border-gold/40 bg-gold/10 p-4">
         <h2 className="font-semibold">Grand Champion</h2>
         {model.grandChampion ? (
-          <p className="mt-1 font-display text-2xl font-bold">
-            {model.grandChampion.athleteName} <span className="text-base tabular-nums text-ink-muted">{f(model.grandChampion.total)}</span>
-          </p>
+          <>
+            <p className="mt-1 font-display text-2xl font-bold">
+              {model.grandChampion.athleteName} <span className="text-base tabular-nums text-ink-muted">{f(model.grandChampion.total)}</span>
+            </p>
+            <ul className="mt-1 text-sm">
+              {model.grandChampion.top.map((s) => (
+                <li key={s.raw} className="flex justify-between gap-3">
+                  <span className="truncate">{s.raw}</span>
+                  <span className="shrink-0 tabular-nums">{s.finalScore != null ? f(s.finalScore) : "—"}</span>
+                </li>
+              ))}
+            </ul>
+          </>
         ) : (
           <p className="mt-1 text-ink-muted">Not decided yet.</p>
         )}

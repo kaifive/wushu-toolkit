@@ -137,3 +137,9 @@ test("shouted names are tidied; mixed case and initials survive", async () => {
   assert.equal(tidyName("A Lee"), "A Lee");
   assert.equal(tidyName("TFCGW"), "TFCGW");
 });
+
+test("old v1 deduction links keep their code", async () => {
+  const { resolveLegacy } = await import("@/lib/legacy-routes");
+  assert.equal(resolveLegacy("#/toolkit/deduction-code-lookup?code=70B", "/"), "/tools/deductions?code=70B");
+  assert.equal(resolveLegacy("#/toolkit/deduction-code-lookup", "/"), "/tools/deductions");
+});
