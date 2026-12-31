@@ -123,9 +123,16 @@ body {
 .pb-tabbar {
   padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
 }
+/* Fill the screen above the tab bar, no more: short pages shouldn't scroll. */
+.min-h-screen-tabbar {
+  min-height: calc(100dvh - 4.5rem - env(safe-area-inset-bottom));
+}
 @media (min-width: 768px) {
   .pb-tabbar {
     padding-bottom: 0;
+  }
+  .min-h-screen-tabbar {
+    min-height: 100dvh;
   }
 }
 
@@ -177,4 +184,9 @@ tr[data-watch] {
   input[type="radio"] {
     cursor: pointer;
   }
+}
+
+/* Deep links (?athlete=…): keep the list hidden until it has opened the right item (lib/preselect.ts). */
+html.wt-deeplink [data-pending] {
+  visibility: hidden;
 }

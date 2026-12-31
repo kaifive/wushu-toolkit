@@ -23,6 +23,7 @@ export function ScorecardList({ rows, highlights }: { rows: ScorecardRow[]; high
   const [event, setEvent] = useState("");
   const [fromLink, setFromLink] = useState(false);
   const [limit, setLimit] = useState(PAGE);
+  const [ready, setReady] = useState(false);
   const hl = useMemo(() => highlighter(highlights), [highlights]);
   const events = useMemo(() => [...new Set(rows.map((r) => r.raw))].sort(), [rows]);
 
@@ -35,6 +36,7 @@ export function ScorecardList({ rows, highlights }: { rows: ScorecardRow[]; high
     if (athlete) setQ(athlete);
     if (ev && events.includes(ev)) setEvent(ev);
     if (athlete || ev) setFromLink(true);
+    setReady(true);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [events]);
 
@@ -57,7 +59,7 @@ export function ScorecardList({ rows, highlights }: { rows: ScorecardRow[]; high
 
   if (!rows.length) return <p className="text-sm text-ink-muted">No scorecards.</p>;
   return (
-    <div>
+    <div data-pending={ready ? undefined : ""}>
       <div className="mb-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
         <div className="relative">
           <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-muted" />

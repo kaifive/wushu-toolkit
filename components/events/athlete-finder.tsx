@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ExportButtons } from "@/components/export/export-buttons";
 import { Badge } from "@/components/ui/badge";
 import { SearchIcon } from "@/components/ui/icons";
@@ -17,26 +17,52 @@ export function AthleteFinder({ athletes, scorecardsHref }: { athletes: AthleteP
   const [q, setQ] = useState("");
   const [club, setClub] = useState("");
   const [picked, setPicked] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
+  const listScroll = useRef(0);
   const clubs = useMemo(() => [...new Set(athletes.map((a) => a.club).filter((c): c is string => !!c))].sort(), [athletes]);
 
   useEffect(() => {
-    const name = new URLSearchParams(window.location.search).get("athlete");
-    if (!name) return;
-    const hit = athletes.find((a) => a.name === name);
-    // Read the deep link once on mount (static page). A spelling the results
-    // don't use goes into the search box instead.
+    // Follow ?athlete= on load and on Back/Forward (opening a profile adds a history entry).
+    const sync = (initial: boolean) => {
+      const name = new URLSearchParams(window.location.search).get("athlete");
+      const hit = name ? athletes.find((a) => a.name === name) : undefined;
+      setPicked(hit?.id ?? null);
+      // A spelling the results don't use goes into the search box instead.
+      if (initial && name && !hit) setQ(name);
+      // Back to the list: return to where it was scrolled.
+      if (!initial && !hit) requestAnimationFrame(() => window.scrollTo({ top: listScroll.current }));
+    };
     /* eslint-disable react-hooks/set-state-in-effect */
-    if (hit) setPicked(hit.id);
-    else setQ(name);
+    sync(true);
+    setReady(true);
     /* eslint-enable react-hooks/set-state-in-effect */
+    const onPop = () => sync(false);
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
   }, [athletes]);
 
   const pick = (a: AthleteProfile | null) => {
-    setPicked(a?.id ?? null);
+    if (!a) {
+      // Close the profile the way it was opened, so Back and the button agree.
+      if ((window.history.state as { wtAthlete?: boolean } | null)?.wtAthlete) window.history.back();
+      else {
+        const url = new URL(window.location.href);
+        url.searchParams.delete("athlete");
+        window.history.replaceState(window.history.state, "", url);
+        setPicked(null);
+      }
+      return;
+    }
+    listScroll.current = window.scrollY;
     const url = new URL(window.location.href);
-    if (a) url.searchParams.set("athlete", a.name);
-    else url.searchParams.delete("athlete");
-    window.history.replaceState(null, "", url);
+    url.searchParams.set("athlete", a.name);
+    window.history.pushState({ ...(window.history.state ?? {}), wtAthlete: true }, "", url);
+    setPicked(a.id);
+    // Show the profile from its top, just under the pinned section tabs.
+    const anchor = document.getElementById("event-tabs");
+    const bar = window.matchMedia("(min-width: 768px)").matches ? 0 : 56;
+    const top = anchor ? anchor.getBoundingClientRect().top + window.scrollY - bar : 0;
+    requestAnimationFrame(() => window.scrollTo({ top: Math.min(window.scrollY, Math.max(0, top)) }));
   };
 
   const tokens = useMemo(() => new Map(athletes.map((a) => [a.id, prepareName(a.name).tokens])), [athletes]);
@@ -48,7 +74,7 @@ export function AthleteFinder({ athletes, scorecardsHref }: { athletes: AthleteP
 
   if (current) return <Profile a={current} onBack={() => pick(null)} scorecardsHref={scorecardsHref} />;
   return (
-    <div>
+    <div data-pending={ready ? undefined : ""}>
       <div className="mb-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
         <div className="relative">
           <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-muted" />

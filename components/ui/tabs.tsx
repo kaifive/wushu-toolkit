@@ -29,8 +29,13 @@ export function Tabs({ tabs, panels, param, label }: { tabs: TabDef[]; panels: R
       if (fromUrl && ids.split("\n").includes(fromUrl)) setActive(fromUrl);
     };
     sync();
+    // The pre-paint preselect style has done its job once every Tabs has synced.
+    const pre = window.setTimeout(() => document.getElementById("wt-preselect")?.remove(), 150);
     window.addEventListener(TABS_EVENT, sync);
-    return () => window.removeEventListener(TABS_EVENT, sync);
+    return () => {
+      window.clearTimeout(pre);
+      window.removeEventListener(TABS_EVENT, sync);
+    };
   }, [param, ids]);
 
   const select = (id: string) => {
@@ -57,12 +62,13 @@ export function Tabs({ tabs, panels, param, label }: { tabs: TabDef[]; panels: R
   const shown = tabs.some((t) => t.id === active) ? active : tabs[0]!.id;
 
   return (
-    <div>
+    <div data-tabs={param}>
       <div role="tablist" aria-label={label} className="mb-4 flex overflow-x-auto rounded-card border border-line bg-surface">
         {tabs.map((t, i) => (
           <button
             key={t.id}
             role="tab"
+            data-tab={t.id}
             id={`${uid}-tab-${t.id}`}
             aria-selected={shown === t.id}
             aria-controls={`${uid}-panel-${t.id}`}
@@ -78,7 +84,7 @@ export function Tabs({ tabs, panels, param, label }: { tabs: TabDef[]; panels: R
         ))}
       </div>
       {tabs.map((t, i) => (
-        <div key={t.id} role="tabpanel" id={`${uid}-panel-${t.id}`} aria-labelledby={`${uid}-tab-${t.id}`} hidden={shown !== t.id}>
+        <div key={t.id} role="tabpanel" data-tab-panel={t.id} id={`${uid}-panel-${t.id}`} aria-labelledby={`${uid}-tab-${t.id}`} hidden={shown !== t.id}>
           {panels[i]}
         </div>
       ))}
