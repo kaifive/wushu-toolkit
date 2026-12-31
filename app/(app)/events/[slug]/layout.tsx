@@ -15,14 +15,20 @@ export default async function EventLayout({ children, params }: { children: Reac
   if (!event) notFound();
   return (
     <>
-      <div className="border-b border-line bg-surface">
-        <div className="mx-auto max-w-6xl px-4 pt-4 md:px-8">
+      <div className="bg-surface">
+        <div className="mx-auto max-w-6xl px-4 pb-3 pt-4 md:px-8">
           <h1 className="font-display text-3xl font-bold leading-tight sm:text-4xl">{event.name}</h1>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-sm text-ink-muted">
             {event.status === "live" && <Badge tone="seal">Live</Badge>}
             <span>{formatEventDates(event)}</span>
-            {event.location && <span>· {event.location}</span>}
           </p>
+          {/* Own line, so a long venue never wraps into a dangling "·". */}
+          {event.location && <p className="text-sm text-ink-muted">{event.location}</p>}
+        </div>
+      </div>
+      {/* The section tabs stay pinned under the top bar while scrolling; the name scrolls away. */}
+      <div id="event-tabs" className="sticky top-14 z-20 border-b border-line bg-surface md:top-0">
+        <div className="mx-auto max-w-6xl px-4 md:px-8">
           <EventNav slug={event.slug} views={event.views} />
         </div>
       </div>
