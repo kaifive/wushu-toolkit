@@ -4,10 +4,11 @@ import { SNAPSHOTS } from "@/data/snapshots";
 
 export const PHOENIX_2025: EventConfig = {
   slug: "2025-phoenix",
-  name: "2025 Phoenix Optional Taolu",
+  name: "2025 Phoenix Wushu Nationals",
   shortName: "2025 Phoenix",
-  dates: { start: "2025-06-01", end: "2025-06-30", approximate: true },
-  location: "Phoenix, AZ",
+  dates: { start: "2025-03-08", end: "2025-03-09" },
+  location: "Rawhide Event Center, Chandler, AZ",
+  organizer: "Phoenix Wushu Nationals",
   timeZone: "America/Phoenix",
   status: "archived",
   access: "free",

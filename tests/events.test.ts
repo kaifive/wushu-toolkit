@@ -41,7 +41,9 @@ test("archived events are free even if marked paid", () => {
 
 test("formatEventDates", () => {
   assert.equal(formatEventDates(getEvent("2025-juniors")!), "Dec 18–21, 2025");
-  assert.equal(formatEventDates(getEvent("2025-adults")!), "June 2025");
+  assert.equal(formatEventDates(getEvent("2025-adults")!), "Jun 27–29, 2025");
+  assert.equal(formatEventDates(getEvent("2026-pwc")!), "Jun 27, 2026");
+  assert.equal(formatEventDates({ ...getEvent("2025-adults")!, dates: { start: "2025-06-01", end: "2025-06-30", approximate: true } }), "June 2025");
 });
 
 test("joinRegistrationScores matches by athlete and event, ignoring name order and case", () => {

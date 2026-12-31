@@ -34,7 +34,7 @@ export const JUNIORS_2025: EventConfig = {
   name: "2025–26 USAWKF National Junior Taolu Team Trials",
   shortName: "2025 Junior Trials",
   dates: { start: "2025-12-18", end: "2025-12-21" },
-  location: "Bethesda North Marriott, Rockville, MD",
+  location: "Bethesda North Marriott Hotel, Rockville, MD",
   timeZone: "America/New_York",
   organizer: "USAWKF",
   status: "archived",
@@ -47,7 +47,7 @@ export const JUNIORS_2025: EventConfig = {
     "Selection for the 10th World Junior Wushu Championships (Tianjin, March 2026). Team projections use the r15 regulations: best barehand plus best weapon in one discipline, with minimum averages.",
   links: [
     { label: "Official results", url: "https://usawkf.org/competition-results/?ID=139" },
-    { label: "Regulations (r15)", url: "https://usawkf.org/wp-content/uploads/2025/10/2025-2026-USAWKF-National-Junior-Taolu-Team-Trials-Regulations_r15.pdf" },
+    { label: "Regulations (r19)", url: "https://usawkf.org/wp-content/uploads/2025/11/2025-2026-USAWKF-National-Junior-Taolu-Team-Trials-Regulations_r19_20251107.pdf" },
   ],
   notes: ["Registration from Sportdata (verid 71). Scores from USAWKF's official results (the hand-kept Google Sheet had typos)."],
 };

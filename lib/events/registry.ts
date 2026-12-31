@@ -70,6 +70,7 @@ export function formatEventDates(e: EventConfig): string {
   const end = new Date(`${e.dates.end}T12:00:00Z`);
   const month = (d: Date) => d.toLocaleString("en-US", { month: "short", timeZone: "UTC" });
   if (e.dates.approximate) return `${start.toLocaleString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}`;
+  if (e.dates.start === e.dates.end) return `${month(start)} ${start.getUTCDate()}, ${start.getUTCFullYear()}`;
   if (start.getUTCMonth() === end.getUTCMonth() && start.getUTCFullYear() === end.getUTCFullYear()) {
     return `${month(start)} ${start.getUTCDate()}–${end.getUTCDate()}, ${end.getUTCFullYear()}`;
   }
