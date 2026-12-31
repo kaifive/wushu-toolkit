@@ -16,9 +16,11 @@ export function ResultsByEvent({ results, scorecardsHref, athletesHref }: { resu
           <details key={`${r.raw}-${r.gender ?? ""}`} className="group rounded-card border border-line bg-surface">
             <summary className="flex min-h-tap cursor-pointer list-none items-center justify-between gap-3 px-4 py-2">
               <span className="font-semibold">{r.raw}</span>
-              <span className="shrink-0 text-xs text-ink-muted">
-                {scored}/{r.rows.length} scored
-              </span>
+              {scored < r.rows.length && (
+                <span className="shrink-0 text-xs text-ink-muted">
+                  {scored}/{r.rows.length} scored
+                </span>
+              )}
             </summary>
             <div className="px-4 pb-4">
               <ScrollTable caption={r.raw}>

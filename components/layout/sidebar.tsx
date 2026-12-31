@@ -26,7 +26,7 @@ export function Sidebar({ groups }: { groups: SidebarGroup[] }) {
       <nav aria-label="Primary" className="flex-1 overflow-y-auto py-3">
         {groups.map((g, i) => (
           <div key={g.title ?? i} className="mb-2">
-            {g.title && <p className="px-5 pb-1 pt-4 text-xs font-semibold uppercase tracking-wider text-chrome-muted">{g.title}</p>}
+            {g.title && <p className="px-5 pb-1 pt-4 text-sm font-semibold text-chrome-muted">{g.title}</p>}
             <ul>
               {g.items.map((item) => {
                 const on = active(item.href, item.exact);
@@ -40,7 +40,7 @@ export function Sidebar({ groups }: { groups: SidebarGroup[] }) {
                       }`}
                     >
                       <span className="truncate">{item.label}</span>
-                      {item.badge && <span className="rounded bg-seal px-1.5 text-[11px] font-bold uppercase text-white">{item.badge}</span>}
+                      {item.badge && <span className="rounded bg-seal px-1.5 text-xs font-semibold text-white">{item.badge}</span>}
                     </Link>
                   </li>
                 );

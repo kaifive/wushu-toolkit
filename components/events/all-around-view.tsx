@@ -78,7 +78,7 @@ export function Champions({ model }: { model: AllAroundModel }) {
             <ul className="mt-1 text-sm">
               {model.grandChampion.top.map((s) => (
                 <li key={s.raw} className="flex justify-between gap-3">
-                  <span className="truncate">{s.raw}</span>
+                  <span>{s.raw}</span>
                   <span className="shrink-0 tabular-nums">{s.finalScore != null ? f(s.finalScore) : "—"}</span>
                 </li>
               ))}
@@ -87,9 +87,6 @@ export function Champions({ model }: { model: AllAroundModel }) {
         ) : (
           <p className="mt-1 text-ink-muted">Not decided yet.</p>
         )}
-        <p className="mt-1 text-xs text-ink-muted">
-          Top {model.topN} forms · at least {model.minForms} forms
-        </p>
       </section>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {model.ageGroups.map(({ group, male, female }) => (

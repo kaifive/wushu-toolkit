@@ -31,11 +31,13 @@ export function OverallTable({
         {
           attr: "discipline",
           label: "Category",
+          all: "All categories",
           options: opts(model.rows.map((r) => r.discipline)),
         },
         {
           attr: "club",
           label: "School",
+          all: "All schools",
           options: opts(model.rows.map((r) => r.club)),
         },
       ]}

@@ -7,7 +7,7 @@ import { useId, useState } from "react";
  * chosen value. It hides rows with a scoped style rule instead of
  * re-rendering, so the table never jumps or re-sorts.
  */
-export function RowFilter({ filters, children }: { filters: { attr: string; label: string; options: string[] }[]; children: React.ReactNode }) {
+export function RowFilter({ filters, children }: { filters: { attr: string; label: string; /** "All categories" */ all: string; options: string[] }[]; children: React.ReactNode }) {
   const scope = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const [values, setValues] = useState<Record<string, string>>({});
   const shown = filters.filter((f) => f.options.length > 1);
@@ -29,7 +29,7 @@ export function RowFilter({ filters, children }: { filters: { attr: string; labe
               onChange={(e) => setValues((v) => ({ ...v, [f.attr]: e.target.value }))}
               className="min-h-tap max-w-full rounded-card border border-line bg-surface px-3 text-base sm:text-sm"
             >
-              <option value="">All {f.label.toLowerCase()}s</option>
+              <option value="">{f.all}</option>
               {f.options.map((o) => (
                 <option key={o} value={o}>
                   {o}

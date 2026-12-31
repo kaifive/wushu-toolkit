@@ -112,15 +112,13 @@ export function TeamBody({ ruleset, data, highlights, athletesHref, scorecardsHr
           if (!mine.length) return <p key={g.id} className="text-sm text-ink-muted">No athletes.</p>;
           return (
             <div key={g.id}>
-              <div className="mb-3 flex justify-end">
-                <ExportButtons target={{ kind: "teams", gender: g.id }} text={mine.length > 1 ? "All Divisions" : "Teams"} below />
-              </div>
               <Tabs
                 label="Division"
                 param="division"
                 tabs={mine.map((m) => ({ id: m.division.id, label: m.division.label }))}
                 panels={mine.map((m) => <TeamProjection key={m.division.id} model={m} highlights={hl} athletesHref={athletesHref} scorecardsHref={scorecardsHref} />)}
               />
+              <ExportButtons target={{ kind: "teams", gender: g.id }} text={mine.length > 1 ? "All Divisions" : "Teams"} className="mt-4" />
             </div>
           );
         })}
