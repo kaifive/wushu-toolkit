@@ -89,7 +89,7 @@ Resume from the first unchecked item. One commit per item.
 - [x] Legacy hash-route redirect page (ADR-007): `npm run legacy-redirect` builds it
 - [x] Push branch, open PR
 - [x] Vercel project + env vars (live at wushu-toolkit.vercel.app)
-- [ ] (Ask first) Publish redirect to `gh-pages`
+- [x] Publish redirect to `gh-pages` (v1 build kept as the previous gh-pages commit, 948db74)
 
 ## Phase 9 — Payments (blocked)
 - [x] ~~Choose provider~~ Not needed: payments are taken outside the site and Khai grants passes from the admin box (OPEN_QUESTIONS #15)
