@@ -16,7 +16,7 @@ function friendly(err: unknown): string {
     return "Google sign-in can't open here (some in-app browsers block it). Open the site in Safari or Chrome, or use email.";
   if (/popup-closed-by-user|cancelled-popup-request/.test(code)) return "Google sign-in was closed before it finished.";
   if (/account-exists-with-different-credential/.test(code)) return "That email already has a password account. Sign in with email instead.";
-  if (/unauthorized-domain|operation-not-allowed/.test(code)) return "Google sign-in isn't switched on for this site yet.";
+  if (/unauthorized-domain|operation-not-allowed/.test(code)) return "Google sign-in isn't available. Use email instead.";
   return err instanceof Error ? err.message : "Something went wrong.";
 }
 
@@ -55,7 +55,7 @@ export function SignInForm() {
     <form onSubmit={submit} className="space-y-4 rounded-card border border-line bg-surface p-5">
       {kicked && (
         <Notice tone="warn" title="Signed Out">
-          Your account was signed in on {kicked}. An account can be used on one device at a time.
+          Your account was signed in on {kicked}.
         </Notice>
       )}
       <h2 className="font-display text-xl font-bold">{mode === "in" ? "Sign In" : "Create an Account"}</h2>
@@ -119,7 +119,6 @@ export function SignInForm() {
           </button>
         )}
       </div>
-      <p className="text-xs text-ink-muted">Signing in here signs out any other device using this account.</p>
     </form>
   );
 }

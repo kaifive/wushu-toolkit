@@ -6,7 +6,7 @@ const LINKS = [
   { href: "/events", label: "Competitions" },
   { href: "/tools", label: "Toolkit" },
   { href: "/watchlists", label: "Watch Lists" },
-  { href: "/account", label: "Sign In" },
+  { href: "/account", label: "Account" },
 ];
 
 /** Landing page top bar. App pages use the sidebar instead. */

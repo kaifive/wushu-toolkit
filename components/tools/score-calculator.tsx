@@ -56,7 +56,6 @@ export function ScoreCalculator() {
         ))}
       </div>
       <output aria-live="polite" className="block rounded-card border border-line bg-surface p-4">
-        {!result && <span className="text-ink-muted">Enter the average you need to beat.</span>}
         {result?.kind === "invalid" && <span className="text-seal">{result.reason}</span>}
         {result?.kind === "already" && <span className="font-semibold text-jade">Average {result.average.toFixed(3)} already beats it.</span>}
         {result?.kind === "short" && <span className="font-semibold text-primary">Average {result.average.toFixed(3)} doesn&apos;t beat it.</span>}
@@ -66,7 +65,7 @@ export function ScoreCalculator() {
               Lowest score needed{result.missing > 1 ? ` on each of ${result.missing} routines` : ""}
             </span>
             <span className={`block font-display text-3xl font-bold tabular-nums ${result.possible ? "" : "text-seal"}`}>{result.each.toFixed(3)}</span>
-            {!result.possible && <span className="text-sm text-seal">That&apos;s above 10, so it can&apos;t be beaten.</span>}
+            {!result.possible && <span className="text-sm text-seal">Not possible (above 10).</span>}
           </span>
         )}
       </output>

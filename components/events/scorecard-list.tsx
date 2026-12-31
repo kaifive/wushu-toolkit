@@ -91,7 +91,7 @@ export function ScorecardList({ rows, highlights }: { rows: ScorecardRow[]; high
           />
         )}
       </div>
-      {shown.length > EXPORT_MAX && <p className="mb-2 text-xs text-ink-muted">Pick an event or athlete to export these scorecards ({EXPORT_MAX} at most).</p>}
+      {shown.length > EXPORT_MAX && <p className="mb-2 text-xs text-ink-muted">Filter to {EXPORT_MAX} or fewer to export.</p>}
       <div className="space-y-2">
         {shown.slice(0, limit).map((r, i) => (
           <ScorecardCard key={`${i}-${r.athleteName}-${r.raw}`} row={r} highlights={hl} open={fromLink && shown.length <= 3} />

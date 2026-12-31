@@ -78,7 +78,7 @@ export function Champions({ model }: { model: AllAroundModel }) {
           <p className="mt-1 text-ink-muted">Not decided yet.</p>
         )}
         <p className="mt-1 text-xs text-ink-muted">
-          Highest total of the top {model.topN} forms among registered athletes with at least {model.minForms} forms.
+          Top {model.topN} forms · at least {model.minForms} forms
         </p>
       </section>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">

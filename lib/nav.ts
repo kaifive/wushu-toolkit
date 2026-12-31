@@ -3,8 +3,8 @@ export type NavItem = { href: string; label: string; icon: "home" | "events" | "
 /** Primary navigation. Shown as the bottom tab bar on phones and the top nav on desktop. */
 export const PRIMARY_NAV: NavItem[] = [
   { href: "/", label: "Home", icon: "home" },
-  { href: "/events", label: "Events", icon: "events" },
-  { href: "/tools", label: "Tools", icon: "tools" },
+  { href: "/events", label: "Competitions", icon: "events" },
+  { href: "/tools", label: "Toolkit", icon: "tools" },
   { href: "/account", label: "Account", icon: "account" },
 ];
 

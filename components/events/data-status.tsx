@@ -37,7 +37,7 @@ export const GENDER_GAP: Record<EventView, "entries" | "athletes" | "none"> = {
  * per-athlete views (all-around, which takes the gender from any entry),
  * "none" where nothing is split (schedule).
  */
-export function DataStatus({ data, timeZone, genderGap = "entries" }: { data: EventData; timeZone?: string; genderGap?: "entries" | "athletes" | "none" }) {
+export function DataStatus({ data, timeZone, genderGap = "entries", live = false }: { data: EventData; timeZone?: string; genderGap?: "entries" | "athletes" | "none"; /** Finished events show no "As of" time. */ live?: boolean }) {
   // Tables split by gender; an entry the source didn't give one can't be shown, so say so.
   const noGender =
     genderGap === "entries"
@@ -45,30 +45,28 @@ export function DataStatus({ data, timeZone, genderGap = "entries" }: { data: Ev
       : genderGap === "athletes"
         ? athletesWithoutGender(data)
         : 0;
-  const unit = genderGap === "athletes" ? ["athlete has", "athletes have"] : ["entry has", "entries have"];
   return (
     <div className="mb-4 space-y-2">
       {data.stale ? (
         <Notice tone="warn">
-          Live scores unavailable. Showing the saved copy from {formatAsOf(data.asOf, timeZone)}.
+          Live updates paused. Showing results as of {formatAsOf(data.asOf, timeZone)}.
         </Notice>
-      ) : (
+      ) : live ? (
         <p className="text-sm text-ink-muted">As of {formatAsOf(data.asOf, timeZone)}</p>
-      )}
+      ) : null}
       {noGender > 0 && (
         <Notice tone="warn">
-          {noGender} {noGender === 1 ? unit[0] : unit[1]} no gender in the source, so {noGender === 1 ? "it isn't" : "they aren't"} in the tables below.
+          {noGender} {noGender === 1 ? "entry" : "entries"} not shown (gender missing).
         </Notice>
       )}
     </div>
   );
 }
 
-export function LoadError({ error }: { error: string }) {
+export function LoadError() {
   return (
     <Notice tone="error" title="Couldn't Load Scores">
-      <p>The data source didn&apos;t respond. Try again in a minute.</p>
-      <p className="mt-1 font-mono text-xs">{error}</p>
+      <p>Try again in a minute.</p>
     </Notice>
   );
 }

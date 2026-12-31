@@ -27,13 +27,13 @@ export async function EventBody({
     const e = loaded.event;
     return <GatedEventView slug={e.slug} view={view} eventName={e.name} rulesetId={e.rulesetId} highlights={e.highlights} refreshSeconds={e.revalidate ?? 60} timeZone={e.timeZone} {...viewHrefs(e)} />;
   }
-  if (loaded.state === "error") return <LoadError error={loaded.error} />;
+  if (loaded.state === "error") return <LoadError />;
   const e = loaded.event;
   return (
     <ExportProvider slug={e.slug} eventName={e.name} rulesetId={e.rulesetId}>
       {loaded.event.status === "live" && <LiveRefresh seconds={loaded.event.revalidate ?? 60} />}
       {/* The schedule doesn't split by gender, so a missing gender hides nothing there. */}
-      <DataStatus data={loaded.data} timeZone={loaded.event.timeZone} genderGap={GENDER_GAP[view]} />
+      <DataStatus data={loaded.data} timeZone={loaded.event.timeZone} genderGap={GENDER_GAP[view]} live={loaded.event.status === "live"} />
       <WatchLegend />
       {children(loaded, loaded.data)}
     </ExportProvider>

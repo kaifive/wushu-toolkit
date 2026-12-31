@@ -79,7 +79,7 @@ export function GatedEventView({ slug, view, eventName, rulesetId, highlights, r
               ? `This account doesn't have a pass for ${eventName} yet.`
               : problem?.code === "other-device"
                 ? "This account is now signed in on another device."
-                : `Live data for ${eventName} is part of the event pass.`}
+                : "Sign in with an event pass to see live results."}
         </p>
         <Link href="/account" className="mt-4 inline-flex min-h-tap items-center rounded-card bg-primary px-5 font-semibold text-primary-ink">
           {status === "signed-in" ? "Your account" : "Sign in"}
@@ -93,7 +93,7 @@ export function GatedEventView({ slug, view, eventName, rulesetId, highlights, r
   const Body = VIEW_BODY[view];
   return (
     <ExportProvider slug={slug} eventName={eventName} rulesetId={rulesetId} data={data}>
-      <DataStatus data={data} timeZone={timeZone} genderGap={GENDER_GAP[view]} />
+      <DataStatus data={data} timeZone={timeZone} genderGap={GENDER_GAP[view]} live />
       <WatchLegend />
       <Body ruleset={getRuleset(rulesetId)} data={data} highlights={highlights} live scorecardsHref={scorecardsHref} athletesHref={athletesHref} />
     </ExportProvider>

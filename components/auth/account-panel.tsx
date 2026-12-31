@@ -42,9 +42,7 @@ export function AccountPanel({ events }: { events: { slug: string; name: string 
 
   if (status === "off") {
     return (
-      <Notice title="Accounts Are Coming Soon">
-        Everything on the site is free to use right now. Event passes will need an account.
-      </Notice>
+      <Notice title="Sign-In Unavailable">Accounts aren&apos;t available right now.</Notice>
     );
   }
   if (status === "loading") return <p className="text-ink-muted">Loading…</p>;
@@ -65,7 +63,7 @@ export function AccountPanel({ events }: { events: { slug: string; name: string 
         <h2 className="font-display text-lg font-bold">Event Passes</h2>
         {error && <Notice tone="error">{error}</Notice>}
         {!me && !error && <p className="text-sm text-ink-muted">Loading…</p>}
-        {me && me.passes.length === 0 && <p className="mt-1 text-sm text-ink-muted">No passes yet. Past events are free.</p>}
+        {me && me.passes.length === 0 && <p className="mt-1 text-sm text-ink-muted">No passes yet.</p>}
         {me && me.passes.length > 0 && (
           <ul className="mt-2 space-y-1">
             {me.passes.map((slug) => (

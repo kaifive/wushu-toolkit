@@ -59,13 +59,10 @@ export function StandingsBody({ ruleset, data, highlights, scorecardsHref, athle
                 tabs={mine.map((m) => ({ id: m.division.id, label: m.division.label }))}
                 panels={mine.map((m) => (
                   <section key={m.division.id}>
-                    <div className="mb-1 flex items-center justify-between gap-3">
-                      <h2 className="font-display text-lg font-bold">Overall · {m.division.label}</h2>
+                    <div className="mb-3 flex items-center justify-between gap-3">
+                      <h2 className="font-display text-lg font-bold">{m.division.id === "*" ? "Overall" : `Overall · ${m.division.label}`}</h2>
                       {mine.length > 1 && <ExportButtons target={{ kind: "overall-all", gender: g.id }} text="All Divisions" below />}
                     </div>
-                    <p className="mb-3 text-xs text-ink-muted">
-                      {m.scored}/{m.total} routines scored
-                    </p>
                     <OverallTable model={m} highlights={hl} athletesHref={athletesHref} scorecardsHref={scorecardsHref} />
                     <ExportButtons target={{ kind: "overall", gender: m.gender, division: m.division.id }} className="mt-3" />
                   </section>

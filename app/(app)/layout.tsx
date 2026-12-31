@@ -9,10 +9,10 @@ function navGroups(): SidebarGroup[] {
   const events = allEvents();
   const live = events.filter((e) => e.status !== "archived");
   return [
-    { items: [{ href: "/", label: "Home" }, { href: "/events", label: "All Competitions", exact: true }] },
+    { items: [{ href: "/", label: "Home" }, { href: "/events", label: "Competitions", exact: true }] },
     ...(live.length ? [{ title: "Live", items: live.map((e) => ({ href: `/events/${e.slug}`, label: e.shortName, badge: e.status === "live" ? "Live" : undefined })) }] : []),
     {
-      title: "Athlete Toolkit",
+      title: "Toolkit",
       items: [
         { href: "/tools/deductions", label: "Deduction Codes" },
         { href: "/tools/required-movements", label: "Required Movements" },
@@ -22,7 +22,7 @@ function navGroups(): SidebarGroup[] {
       ],
     },
     { title: "Past Competitions", items: events.filter((e) => e.status === "archived").map((e) => ({ href: `/events/${e.slug}`, label: e.shortName })) },
-    { title: "You", items: [{ href: "/watchlists", label: "Watch Lists" }, { href: "/account", label: "Sign In / Passes" }] },
+    { title: "Account", items: [{ href: "/watchlists", label: "Watch Lists" }, { href: "/account", label: "Account" }] },
   ];
 }
 

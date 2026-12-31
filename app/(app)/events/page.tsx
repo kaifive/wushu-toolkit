@@ -17,10 +17,10 @@ export default function EventsPage() {
         {current.length ? (
           <div className="divide-y divide-line">{current.map((e) => <EventRow key={e.slug} event={e} />)}</div>
         ) : (
-          <p className="px-4 py-4 text-ink-muted">Nothing live right now. The next competition will show up here.</p>
+          <p className="px-4 py-4 text-ink-muted">No live competitions.</p>
         )}
       </Card>
-      <Card title="Past Competitions" context={`${archived.length} events, free to view`} bodyClassName="divide-y divide-line">
+      <Card title="Past Competitions" context={`${archived.length}`} bodyClassName="divide-y divide-line">
         {archived.map((e) => <EventRow key={e.slug} event={e} />)}
       </Card>
     </Container>

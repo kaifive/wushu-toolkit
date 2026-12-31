@@ -163,7 +163,7 @@ export function NanduCalculator() {
 
       {score.warnings.length > 0 && (
         <section role="alert" className="rounded-card border border-warn-ink/15 bg-warn p-3 text-warn-ink">
-          <h2 className="font-semibold">Rule breaks ({score.warnings.length})</h2>
+          <h2 className="font-semibold">Rule Breaks ({score.warnings.length})</h2>
           <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">
             {score.warnings.map((w) => (
               <li key={w}>{w}</li>

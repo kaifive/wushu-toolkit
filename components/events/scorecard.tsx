@@ -144,7 +144,7 @@ function Difficulty({ row }: { row: ScorecardRow }) {
             </li>
           ))}
         </ul>
-        <p className="mt-1 text-xs text-ink-muted">Declared difficulty. The sheet didn&apos;t say which elements were made.</p>
+        <p className="mt-1 text-xs text-ink-muted">Declared difficulty (made/missed not published).</p>
       </>
     );
   }

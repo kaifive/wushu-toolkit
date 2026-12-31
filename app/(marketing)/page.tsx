@@ -18,10 +18,10 @@ const AT_EVENT = [
 ] as const;
 
 const FREE = [
-  ["/tools/deductions", "Deduction code lookup"],
-  ["/tools/nandu", "Nandu calculator"],
-  ["/tools/required-movements", "Required movements in routine order"],
-  ["/tools/score-calculator", "Score calculator"],
+  ["/tools/deductions", "Deduction Codes"],
+  ["/tools/nandu", "Nandu Calculator"],
+  ["/tools/required-movements", "Required Movements"],
+  ["/tools/score-calculator", "Score Calculator"],
 ] as const;
 
 /** A real excerpt from the archive, so the page shows the product instead of a mockup. */
@@ -66,14 +66,14 @@ export default async function HomePage() {
           <div className="self-center">
             <h1 className="font-display text-5xl font-bold leading-[0.95] text-white sm:text-6xl">Wushu Toolkit</h1>
             <p className="mt-4 max-w-md text-lg text-chrome-ink/85">
-              Live standings, team projections and scorecards for wushu taolu competitions. Made for checking between routines.
+              Live standings, team projections and scorecards for wushu taolu competitions.
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Link href="/events" className="inline-flex min-h-12 items-center justify-center rounded-card bg-primary px-6 font-semibold text-primary-ink">
                 Competitions
               </Link>
               <Link href="/tools" className="inline-flex min-h-12 items-center justify-center rounded-card border border-white/25 px-6 font-semibold text-white hover:bg-white/5">
-                Athlete toolkit
+                Toolkit
               </Link>
             </div>
           </div>
@@ -101,7 +101,6 @@ export default async function HomePage() {
                 </table>
                 </div>
               </Card>
-              <p className="mt-2 text-sm text-chrome-muted">Real results from the archive.</p>
             </div>
           )}
         </div>
@@ -123,7 +122,6 @@ export default async function HomePage() {
               </div>
             ))}
             <div className="px-4 py-3 text-sm text-ink-muted">
-              One device at a time. Passes are granted by hand for now.{" "}
               <a href={SITE.contactUrl} className="inline-flex min-h-tap items-center font-semibold text-primary">
                 Request a pass
               </a>

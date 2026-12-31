@@ -7,7 +7,7 @@ import { authConfigured } from "@/lib/auth/client";
 import type { WatchList } from "@/lib/watchlist/match";
 import { readLists, useWatchLists, writeLists } from "@/lib/watchlist/store";
 import { storageGet, storageJson, storageSet } from "@/lib/storage";
-import { mergeLists, sameLists, sanitizeLists, sanitizeReport, SYNC_LIMITS } from "@/lib/watchlist/sync";
+import { mergeLists, sameLists, sanitizeLists, sanitizeReport } from "@/lib/watchlist/sync";
 
 /**
  * Account sync for watch lists (ADR-009). <WatchlistSync/> runs once per page
@@ -268,10 +268,10 @@ const MESSAGE: Record<State, string> = {
   loading: "Syncing with your account…",
   saving: "Saving…",
   saved: "Saved to your account.",
-  trimmed: `Saved to your account, shortened to fit (at most ${SYNC_LIMITS.lists} lists, ${SYNC_LIMITS.athletes} names each, ${SYNC_LIMITS.text} characters per name).`,
+  trimmed: "Saved. Some lists or names were shortened to fit.",
   error: "Couldn't reach your account. Changes are kept on this device and will sync when it's back.",
   "too-big": "These watch lists are too big to save to an account. They're kept on this device.",
-  refused: "Your account didn't accept the sync. Sign in again to keep lists on all your devices.",
+  refused: "Couldn't sync. Sign in again.",
 };
 
 /** "Saved to your account" / "Sign in to keep lists…" for /watchlists. */

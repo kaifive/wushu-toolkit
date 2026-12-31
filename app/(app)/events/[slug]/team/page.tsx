@@ -9,7 +9,7 @@ export const generateStaticParams = () => viewParams("team", EVENT_CONFIGS);
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const e = getEvent((await params).slug);
-  return { title: e ? `Team projection · ${e.shortName}` : "Team projection" };
+  return { title: e ? `Team · ${e.shortName}` : "Team" };
 }
 
 export default async function TeamPage({ params }: { params: Promise<{ slug: string }> }) {

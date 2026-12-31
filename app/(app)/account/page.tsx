@@ -13,7 +13,7 @@ export default function AccountPage() {
     .map((e) => ({ slug: e.slug, name: e.name }));
   return (
     <Container className="max-w-md">
-      <PageHeader title="Your Account" />
+      <PageHeader title="Account" />
       <AccountPanel events={events} />
     </Container>
   );
