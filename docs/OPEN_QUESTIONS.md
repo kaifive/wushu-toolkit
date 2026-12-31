@@ -136,8 +136,8 @@ account) and turn off self sign-up.
 
 v1 showed judge scorecards for some 2025 junior athletes, read from about 40
 published Google Docs. Those docs are now empty, so v2 has no scorecards for
-that event. **Default:** none. If the scorecards still exist somewhere (doc
-revision history, a saved copy), they can be added to the saved data.
+that event. **Answer (Khai):** there are no scorecards for this event, only
+final scores. Closed.
 
 ---
 
