@@ -12,6 +12,7 @@ const field = "min-h-tap w-full rounded-card border border-line bg-surface px-3"
 
 export function ContactForm() {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [reason, setReason] = useState("");
   if (!SERVICE_ID) return null;
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -27,7 +28,11 @@ export function ContactForm() {
     if (res?.ok) {
       form.reset();
       setState("sent");
-    } else setState("error");
+    } else {
+      // EmailJS says why in plain text (e.g. a domain not on the allowed list).
+      setReason(res ? (await res.text().catch(() => "")).slice(0, 200) : "");
+      setState("error");
+    }
   };
 
   return (
@@ -35,7 +40,7 @@ export function ContactForm() {
       {state === "sent" && <Notice title="Message Sent">Thanks! You&apos;ll get a reply by email.</Notice>}
       {state === "error" && (
         <Notice tone="error" title="Couldn't Send">
-          Something went wrong. Please try again in a minute.
+          {reason || "Check your connection and try again."}
         </Notice>
       )}
       <label className="block text-sm font-semibold">
